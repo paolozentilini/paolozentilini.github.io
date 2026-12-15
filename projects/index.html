@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Paolo Zentilini</title>
+  <meta name="description" content="Research projects from Paolo Zentilini's PhD, his master's thesis on graph neural networks and reinforcement learning, and his bachelor's thesis on the glaciers of Lombardy.">
+  <link rel="canonical" href="https://paolozentilini.github.io/projects/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="site-brand" href="../">
+      <span class="site-name">Paolo Zentilini</span>
+      <span class="site-sub">Physicist, AI and machine learning</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">About</a>
+      <a href="./" aria-current="page">Projects</a>
+      <a href="../papers/">Papers</a>
+      <a href="../cv/">CV</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <p>From my PhD and my physics degrees.</p>
+    </header>
+
+    <h2 class="section-title">Research</h2>
+
+    <article class="project">
+      <h3>Risk-averse reinforcement learning for option hedging</h3>
+      <p class="meta">2025–2026, with M. Restelli and E. Prati</p>
+      <p>A PPO agent that hedges options under transaction costs, with risk penalized in its reward: up to 5.6% lower mean hedging loss than Black–Scholes delta hedging.</p>
+      <p class="links"><span class="subtle">Paper under review</span><a href="../cv/">Animated on the CV page</a></p>
+    </article>
+
+    <article class="project">
+      <h3>A transformer that translates quantum circuits</h3>
+      <p class="meta">2025, with M. Banfi, S. Corli and E. Prati</p>
+      <p>An 80M-parameter transformer that rewrites IBM circuits of up to five qubits in IonQ’s native gates: over 99.98% accurate, and about 10% shallower than Qiskit.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2512.09834">Paper on arXiv</a></p>
+    </article>
+
+    <article class="project">
+      <h3>Splitting large quantum circuits</h3>
+      <p class="meta">2025–2026, Forschungszentrum Jülich</p>
+      <p>CNOTs as the walls of a maze: simulated annealing reorders the qubits into two clusters of CNOTs, then path-finding agents cut between them. A phase transition appears at about one CNOT per qubit, studied up to 100 qubits.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2606.04070">Paper on arXiv</a><a href="../papers/">Animated on the Papers page</a></p>
+    </article>
+
+    <article class="project">
+      <h3>Graph neural networks that emulate QAOA</h3>
+      <p class="meta">2024, with S. Corli and E. Prati</p>
+      <p>Graph neural networks that reproduce a quantum optimization algorithm. IEEE QCE 2024.</p>
+      <p class="links"><a href="https://www.researchgate.net/publication/387920488_Emulating_QAOA_via_Graph_Neural_Networks">Paper on ResearchGate</a></p>
+    </article>
+
+    <h2 class="section-title">University</h2>
+
+    <article class="project">
+      <h3>Master’s thesis: NP-hard problems with graph neural networks and reinforcement learning</h3>
+      <p class="meta">University of Milan, 2023, 110/110 cum laude</p>
+      <p>A graph neural network trained with Double Deep Q-learning on the travelling salesman (up to 20 cities) and on spin-glass ground states, found exactly in 80% of 6-spin instances.</p>
+      <figure class="figure" data-spinagent>
+        <canvas role="img" aria-label="An agent flips the spins of a small spin glass one at a time until it reaches the lowest energy."></canvas>
+        <p class="readout" data-readout></p>
+        <figcaption>The agent passes messages along the bonds, scores every spin and turns the best one, until the energy is at its minimum. Solid bonds want aligned spins, dashed ones opposite; red ones are unsatisfied. The scores are exact Q-values, the target the network learns. Click for a new graph.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <h3>Bachelor’s thesis: how Lombardy’s glaciers changed, 2003–2012</h3>
+      <p class="meta">University of Milan, 2020</p>
+      <p>A polygon-morphing algorithm in Python that measures how far every point of a glacier’s margin moved between the 2003 and 2012 inventories, for about 300 glaciers.</p>
+      <figure class="figure" data-glaciers data-src="../assets/data/glaciers.json">
+        <div class="glaciers">
+          <figure class="glacier"><canvas data-i="0" role="img" aria-label="Sassa d’Entova glacier, 2003 to 2012"></canvas><figcaption><span class="gname">Sassa d’Entova</span>0.009 km², −12%</figcaption></figure>
+          <figure class="glacier"><canvas data-i="1" role="img" aria-label="Cengalo Sud Est glacier, 2003 to 2012"></canvas><figcaption><span class="gname">Cengalo Sud Est</span>0.13 km², −20%</figcaption></figure>
+          <figure class="glacier"><canvas data-i="2" role="img" aria-label="Pizzo Scalino glacier, 2003 to 2012"></canvas><figcaption><span class="gname">Pizzo Scalino</span>1.62 km², −13%</figcaption></figure>
+        </div>
+        <div class="timeline" aria-hidden="true"><span>2003</span><span class="track"><span class="marker" data-timeline-marker></span></span><span>2012</span></div>
+        <figcaption>Area in 2003 and change by 2012. <span class="key ice"></span>Ice, <span class="key lost"></span>ice lost, <span class="key gain"></span>ground gained, <span class="key margin"></span>2003 margin. The ends are the regional inventories; in between, the algorithm’s interpolation.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <h3>Numerical simulation laboratory</h3>
+      <p class="meta">Master’s course</p>
+      <p>Twelve exercises in C++ and Python, from Monte Carlo and molecular dynamics to the Ising model, simulated annealing and neural networks.</p>
+      <p class="links"><a href="https://github.com/paolozentilini/LSN_delivery">Code on GitHub</a></p>
+    </article>
+
+    <article class="project">
+      <h3>Monte Carlo option pricing on the GPU</h3>
+      <p class="meta">Master’s course, 2023</p>
+      <p>Path-dependent options priced by Monte Carlo in CUDA C++.</p>
+      <p class="links"><a href="https://github.com/paolozentilini/Monte-Carlo-Option-Pricing-with-CUDA">Code on GitHub</a></p>
+    </article>
+
+    <article class="project">
+      <h3>Interval tree on a red–black tree</h3>
+      <p class="meta">Master’s course, 2023</p>
+      <p>A self-balancing interval tree in C++.</p>
+      <p class="links"><a href="https://github.com/paolozentilini/IntervalTree-RBtree">Code on GitHub</a></p>
+    </article>
+
+    <footer class="site-footer">
+      <span>© 2026 Paolo Zentilini</span>
+      <span class="footer-links"><button class="theme-toggle" type="button" data-theme-toggle>Theme: auto</button></span>
+    </footer>
+  </main>
+
+  <script src="../assets/js/spinagent.js" defer></script>
+  <script src="../assets/js/glaciers.js" defer></script>
+  <script src="../assets/js/theme.js" defer></script>
+</body>
+</html>

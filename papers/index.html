@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papers | Paolo Zentilini</title>
+  <meta name="description" content="Papers and talks by Paolo Zentilini on reinforcement learning, graph neural networks and quantum computing.">
+  <link rel="canonical" href="https://paolozentilini.github.io/papers/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <style>[data-cut] canvas { height: 310px; cursor: pointer; } @media (max-width: 640px) { [data-cut] canvas { height: 560px; } }</style>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="site-brand" href="../">
+      <span class="site-name">Paolo Zentilini</span>
+      <span class="site-sub">Physicist, AI and machine learning</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">About</a>
+      <a href="../projects/">Projects</a>
+      <a href="./" aria-current="page">Papers</a>
+      <a href="../cv/">CV</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <header class="page-head">
+      <h1>Papers</h1>
+      <p>From my PhD, also on <a href="https://scholar.google.com/citations?user=3Zsf4JEAAAAJ">Google Scholar</a>.</p>
+    </header>
+
+    <figure class="figure" data-cut>
+      <canvas role="img" aria-label="A random circuit's qubits are reordered until its CNOTs form two clusters, an agent cuts between them, and a dot marks where the circuit falls in the phase transition."></canvas>
+      <p class="readout" data-readout></p>
+      <figcaption>The first paper below. Right: simulated annealing reorders the qubits until the CNOTs form two clusters, and an agent cuts between them without crossing a CNOT. Left: where the circuit falls in the transition: a clean cut with few CNOTs, a staircase that cuts some wires around one per qubit, no cut beyond. Map recomputed here for small circuits. Click for the next circuit.</figcaption>
+    </figure>
+
+    <section class="pubs">
+      <article class="pub">
+        <h3><a href="https://arxiv.org/abs/2606.04070">Quantum circuit partition as a maze: emerging percolation transition via path finding</a></h3>
+        <p><b>P. Zentilini</b>, M. Guatto, F. Preti, D. Arya, F. A. Cárdenas-López, F. Motzoi, E. Prati</p>
+        <p><span class="venue">arXiv:2606.04070</span>, 2026. Under review</p>
+      </article>
+      <article class="pub">
+        <h3>Financial Hedging via Risk-Averse Proximal Policy Optimization</h3>
+        <p><b>P. Zentilini</b>, M. Restelli, E. Prati</p>
+        <p>Under review</p>
+      </article>
+      <article class="pub">
+        <h3><a href="https://arxiv.org/abs/2512.09834">Transpiling quantum circuits by a transformers-based algorithm</a></h3>
+        <p>M. Banfi, <b>P. Zentilini</b>, S. Corli, E. Prati</p>
+        <p><span class="venue">arXiv:2512.09834</span>, 2025. Under review</p>
+      </article>
+      <article class="pub">
+        <h3><a href="https://www.researchgate.net/publication/387920488_Emulating_QAOA_via_Graph_Neural_Networks">Emulating QAOA via Graph Neural Networks</a></h3>
+        <p><b>P. Zentilini</b>, S. Corli, E. Prati</p>
+        <p><span class="venue">IEEE International Conference on Quantum Computing and Engineering (QCE 2024)</span>, vol. 2</p>
+      </article>
+    </section>
+
+    <h2 class="section-title">Talks and posters</h2>
+    <ul class="rows">
+      <li class="row"><span class="when">Feb 2026</span><p>Talk on partitioning large quantum circuits, Quantum Control (PGI-8), Forschungszentrum Jülich.</p></li>
+      <li class="row"><span class="when">Dec 2024</span><p>Talk on emulating QAOA with graph neural networks, HPCQC 2024, CINECA, Bologna.</p></li>
+      <li class="row"><span class="when">Sep 2024</span><p>Talk at IEEE Quantum Week (QCE 2024), Montréal.</p></li>
+      <li class="row"><span class="when">Nov 2023</span><p>Talk “Towards quantum graph neural networks?”, Open Problems in Quantum Machine Learning, University of Milan.</p></li>
+      <li class="row"><span class="when">Sep 2023</span><p>Poster “Graph neural networks trained with reinforcement learning technique for condensed matter physics”, CMD30 FisMat 2023, Milan.</p></li>
+    </ul>
+
+    <footer class="site-footer">
+      <span>© 2026 Paolo Zentilini</span>
+      <span class="footer-links"><button class="theme-toggle" type="button" data-theme-toggle>Theme: auto</button></span>
+    </footer>
+  </main>
+
+  <script src="../assets/js/cut.js" defer></script>
+  <script src="../assets/js/theme.js" defer></script>
+</body>
+</html>

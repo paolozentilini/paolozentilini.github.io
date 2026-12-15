@@ -1,0 +1,202 @@
+/* Paolo Zentilini, personal site.
+   Fonts are self-hosted (SIL Open Font License): Literata for reading and
+   headings, Schibsted Grotesk for the interface. No requests to Google. */
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("../fonts/literata-latin-opsz-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-style: italic; font-weight: 200 900; font-display: swap;
+  src: url("../fonts/literata-latin-opsz-italic.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+
+/* ── Tokens: snow by day, a clear night by night ───────────────── */
+:root {
+  --bg: #f3f6f9;
+  --fg: #17202c;
+  --muted: #566272;
+  --faint: #8792a0;
+  --rule: #d8dfe7;
+  --tint: #e7edf3;
+  --accent: #b8475f;      /* alpenglow */
+  --accent-2: #2a6a93;    /* glacier ice */
+  --ice: #dbe7f1;         /* glacier figure: ice */
+  --lost: #efc9d2;        /* glacier figure: ice lost */
+  --gain: #2a6a93;        /* glacier figure: ground gained */
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --narrow: 660px;
+  --wide: 1060px;
+  --gutter: 22px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1119; --fg: #e6ebf1; --muted: #9ba7b5; --faint: #66727f;
+    --rule: #1f2935; --tint: #131b26; --accent: #e58aa0; --accent-2: #7db8e0;
+    --ice: #26394b; --lost: #5a2b3a; --gain: #7db8e0; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1119; --fg: #e6ebf1; --muted: #9ba7b5; --faint: #66727f;
+  --rule: #1f2935; --tint: #131b26; --accent: #e58aa0; --accent-2: #7db8e0;
+    --ice: #26394b; --lost: #5a2b3a; --gain: #7db8e0; color-scheme: dark;
+}
+
+/* ── Base ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.62 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3 { margin: 0; font-weight: 500; }
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color .15s ease, color .15s ease;
+}
+a:hover { text-decoration-color: currentColor; }
+::selection { background: var(--fg); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 2px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.shell { width: 100%; max-width: calc(var(--narrow) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.shell.wide { max-width: calc(var(--wide) + 2 * var(--gutter)); }
+
+/* ── Header and footer ─────────────────────────────────────────── */
+.site-header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem;
+  padding-top: 40px; padding-bottom: 64px;
+}
+.site-brand { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--fg); }
+.site-name { font-weight: 600; font-size: 1.15rem; line-height: 1.2; letter-spacing: -0.01em; }
+.site-sub { font-size: .84rem; line-height: 1.3; color: var(--muted); }
+.site-nav { display: flex; gap: 1.3rem; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--fg); }
+.site-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+.site-footer {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-top: 110px; padding-top: 22px; padding-bottom: 44px;
+  color: var(--faint); font-size: .84rem; border-top: 1px solid var(--rule);
+}
+.site-footer .footer-links { display: flex; gap: 1.2rem; }
+.site-footer a, .theme-toggle { color: var(--faint); text-decoration: none; }
+.site-footer a:hover, .theme-toggle:hover { color: var(--fg); }
+
+/* ── Shared pieces ─────────────────────────────────────────────── */
+.page-head h1 { font-family: var(--serif); font-size: 2.15rem; line-height: 1.15; letter-spacing: -0.012em; font-weight: 500; }
+.page-head p { margin-top: .7rem; color: var(--muted); max-width: 34rem; }
+.section-title {
+  margin: 58px 0 14px;
+  font-family: var(--serif); font-size: 1.22rem; font-weight: 600; letter-spacing: -0.005em;
+}
+.rows .row { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1.1rem; padding: 7px 0; }
+.rows .when { color: var(--faint); font-variant-numeric: lining-nums; white-space: nowrap; }
+.rows p { margin: 0; }
+
+figure { margin: 0; }
+.figure { margin: 18px 0 46px; }
+.figure canvas { display: block; width: 100%; }
+.figure figcaption { margin-top: 10px; font-family: var(--serif); font-size: .92rem; line-height: 1.55; color: var(--muted); }
+.figure figcaption i { font-style: italic; }
+.figure .readout { font-family: var(--sans); font-size: .8rem; color: var(--faint); font-variant-numeric: lining-nums; }
+
+/* ── About page: the range behind everything ───────────────────── */
+canvas.alps, canvas.snowfall {
+  position: fixed; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+}
+canvas.alps { z-index: -2; background: var(--tint); opacity: 0; transition: opacity 1.2s ease; }
+canvas.alps.is-ready { opacity: 1; }
+canvas.snowfall { z-index: -1; transition: opacity .8s ease; }
+
+.home .site-header { padding-bottom: 0; }
+.hero { min-height: calc(100svh - 92px); display: flex; flex-direction: column; padding-top: 72px; }
+.lede {
+  font-family: var(--serif); font-size: 1.72rem; line-height: 1.3; letter-spacing: -0.012em; font-weight: 450;
+  max-width: 30rem; margin-bottom: .9rem; text-wrap: balance;
+}
+.intro p:not(.lede) { max-width: 31rem; }
+.inline-links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: 1.4rem; font-size: .92rem; }
+.hint { margin-top: 1.4rem; font-size: .8rem; color: var(--muted); }
+.hint .touch { display: none; }
+@media (hover: none) { .hint .mouse { display: none; } .hint .touch { display: inline; } }
+
+/* the rest of the page slides up over the mountains like a sheet of snow */
+.sheet { position: relative; background: var(--bg); }
+.sheet::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 160px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+.sheet > .shell { padding-top: 8px; }
+
+/* ── Projects, papers, CV ──────────────────────────────────────── */
+.figure.bleed { width: min(900px, calc(100vw - 2 * var(--gutter))); position: relative; left: 50%; transform: translateX(-50%); }
+.figure.bleed figcaption { max-width: 660px; margin-left: auto; margin-right: auto; }
+.glaciers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.glacier canvas { display: block; width: 100%; aspect-ratio: 1 / 1.08; }
+.glacier figcaption { margin-top: 2px; font-family: var(--sans); font-size: .8rem; line-height: 1.4; color: var(--muted); }
+.glacier .gname { display: block; color: var(--fg); font-weight: 550; font-size: .86rem; }
+.timeline { display: flex; align-items: center; gap: .7rem; margin: 12px 0 0; font-size: .8rem; color: var(--faint); font-variant-numeric: lining-nums; }
+.timeline .track { position: relative; flex: 1; height: 1px; background: var(--rule); }
+.timeline .marker { position: absolute; top: -4px; left: 0; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--fg); }
+.key { display: inline-block; width: .8em; height: .8em; margin: 0 .25em -.05em .1em; border-radius: 2px; vertical-align: baseline; }
+.key.ice { background: var(--ice); box-shadow: inset 0 0 0 1px var(--fg); }
+.key.lost { background: var(--lost); }
+.key.gain { background: var(--gain); opacity: .6; }
+.key.margin { width: 1.1em; height: 0; border-top: 1px dashed var(--faint); border-radius: 0; margin-bottom: .25em; }
+
+.project { margin: 34px 0 0; }
+.project h3 { font-family: var(--serif); font-size: 1.16rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.005em; text-wrap: balance; }
+.project .meta { margin: 3px 0 9px; font-size: .86rem; color: var(--faint); }
+.project p { margin-bottom: .7em; }
+.project .links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; }
+.project .figure { margin: 18px 0 8px; }
+.subtle { color: var(--muted); }
+
+.pubs .pub { margin: 22px 0 0; }
+.pubs .pub h3 { font-family: var(--serif); font-size: 1.06rem; line-height: 1.4; font-weight: 600; }
+.pubs .pub p { margin: 2px 0 0; font-size: .92rem; color: var(--muted); }
+.pubs .pub .venue { color: var(--fg); }
+
+.cv .row .what h3 { font-family: var(--serif); font-size: 1.04rem; line-height: 1.4; font-weight: 600; }
+.cv .row .what p { margin: 2px 0 0; color: var(--muted); }
+.cv .row .what .org { color: var(--fg); }
+.cv-skills { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .5rem 1.1rem; }
+.cv-skills dt { color: var(--faint); }
+.cv-skills dd { margin: 0; }
+
+/* ── Small screens ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .site-header { flex-direction: column; gap: .45rem; padding-top: 28px; padding-bottom: 44px; }
+  .hero { padding-top: 40px; min-height: calc(100svh - 110px); }
+  .lede { font-size: 1.4rem; }
+  .rows .row { grid-template-columns: 1fr; gap: 0; }
+  .glaciers { gap: 8px; }
+  .glacier figcaption { font-size: .74rem; }
+  .glacier .gname { font-size: .78rem; }
+  .cv-skills { grid-template-columns: 1fr; gap: 0; }
+  .cv-skills dd { margin-bottom: .6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  canvas.alps { transition: none; }
+}
+@media print {
+  canvas.alps, canvas.snowfall, .site-nav, .theme-toggle, .hint { display: none !important; }
+  .sheet::before { display: none; }
+  body { background: #fff; color: #000; }
+}
+
+[data-spinagent] canvas { height: 250px; cursor: pointer; }
+@media (max-width: 640px) { [data-spinagent] canvas { height: 270px; } }
